@@ -128,7 +128,7 @@ export default function CarbonPage() {
       {/* KPI Row */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <KpiCard title="Total Emissions" value={fmt(totalEmissions)} unit="t CO₂e" delta="3.4%" trend="down" icon={Leaf} accent="accent" subtitle={latestPeriod} />
-        <KpiCard title="Avg. Renewable Energy" value={avgRenewable.toFixed(1)} unit="%" delta="2.1%" trend="up" icon={Gauge} accent="success" subtitle="All factories" />
+        <KpiCard title="Avg. Renewable Energy" value={avgRenewable.toFixed(1)} unit="%" delta="2.1%" trend="up" icon={Gauge} accent="accent" subtitle="All factories" />
         <KpiCard title="Low-Risk Suppliers" value={lowRiskSuppliers.toString()} unit={`/ ${suppliers.length}`} delta="1" trend="up" icon={Factory} accent="primary" subtitle="Sustainability metric" />
         <KpiCard title="Sustainability Score" value={sustainabilityScore.toString()} unit="/100" delta="4.2%" trend="up" icon={Zap} accent="primary" subtitle="Composite index" />
       </div>
