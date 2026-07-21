@@ -4,15 +4,24 @@ import { PageHeader } from '@/components/PageHeader';
 import { ChartCard } from '@/components/ChartCard';
 import { StatusBadge, variantForStatus } from '@/components/StatusBadge';
 import { SkeletonGrid, SkeletonBlock } from '@/components/Loaders';
+import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import {
   ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   BarChart, Bar, Cell, Legend,
 } from 'recharts';
 import {
   Target, Factory, Gauge, Boxes, Leaf,
-  LayoutDashboard, AlertTriangle, ArrowRight,
+  LayoutDashboard, AlertTriangle, ArrowRight, BrainCircuit,
+  Cpu,
+  FlaskConical,
+  Package,
+  Ship,
+  Users,
+  Warehouse,
+  Wrench,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useNavigation } from '@/lib/navigation';
 
 const fmt = (n: number) => new Intl.NumberFormat('en-US').format(Math.round(n));
 const fmtK = (n: number) => Math.abs(n) >= 1000 ? `${(n / 1000).toFixed(1)}K` : fmt(n);
@@ -27,6 +36,69 @@ interface AlertItem {
   created_at: string;
 }
 
+const operations = [
+  {
+    title: 'Demand Forecast',
+    description: 'AI-powered demand prediction.',
+    path: 'demand-forecast',
+    icon: BrainCircuit,
+  },
+  {
+    title: 'Scenario Simulator',
+    description: 'Test what-if scenarios.',
+    path: 'scenario-simulator',
+    icon: FlaskConical,
+  },
+  {
+    title: 'Production',
+    description: 'Monitor production lines.',
+    path: 'production',
+    icon: Factory,
+  },
+  {
+    title: 'Predictive Maintenance',
+    description: 'Anticipate machine failures.',
+    path: 'predictive-maintenance',
+    icon: Wrench,
+  },
+  {
+    title: 'Inventory',
+    description: 'Track inventory levels.',
+    path: 'inventory',
+    icon: Package,
+  },
+  {
+    title: 'IoT Monitoring',
+    description: 'Live sensor data from the floor.',
+    path: 'iot-monitoring',
+    icon: Cpu,
+  },
+  {
+    title: 'Logistics',
+    description: 'Manage outbound shipments.',
+    path: 'logistics',
+    icon: Ship,
+  },
+  {
+    title: 'Carbon Footprint',
+    description: 'Track and optimize emissions.',
+    path: 'carbon',
+    icon: Leaf,
+  },
+  {
+    title: 'Supplier Intelligence',
+    description: 'Analyze supplier performance.',
+    path: 'supplier-intelligence',
+    icon: Users,
+  },
+  {
+    title: 'Warehouse',
+    description: 'Manage warehouse capacity.',
+    path: 'warehouse',
+    icon: Warehouse,
+  },
+];
+
 export default function DashboardPage() {
   const { data, loading } = useMultiQuery<{
     forecasts: any[]; inventory: any[]; factories: any[]; carbon: any[]; alerts: AlertItem[];
@@ -37,12 +109,19 @@ export default function DashboardPage() {
     carbon: { table: 'carbon_metrics' },
     alerts: { table: 'alerts', builder: (q) => q.select('*').eq('status', 'Open').order('created_at', { ascending: false }).limit(5) },
   });
+  const { onNavigate } = useNavigation();
 
   if (loading) {
     return (
       <div>
         <PageHeader title="Executive Control Tower" description="Real-time operational intelligence across the global manufacturing network" icon={<LayoutDashboard className="h-5 w-5" />} />
-        <SkeletonGrid count={6} />
+        <div className="mt-6 mb-6">
+          <h2 className="text-2xl font-bold tracking-tight mb-4">Operations Control Tower</h2>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {Array.from({ length: 10 }).map((_, i) => <SkeletonBlock key={i} className="h-24" />)}
+          </div>
+        </div>
+        <SkeletonGrid count={5} />
         <div className="grid gap-4 lg:grid-cols-3 mt-6">
           <SkeletonBlock className="h-72 lg:col-span-2" />
           <SkeletonBlock className="h-72" />
@@ -124,6 +203,25 @@ export default function DashboardPage() {
           </div>
         }
       />
+
+      <div className="mt-6 mb-6">
+        <h2 className="text-2xl font-bold tracking-tight mb-4">Operations Control Tower</h2>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {operations.map((op) => (
+            <Card
+              key={op.title}
+              onClick={() => onNavigate(op.path)}
+              className="hover:bg-muted/50 transition-colors h-full flex items-center p-4 cursor-pointer"
+            >
+              <op.icon className="w-8 h-8 text-primary mr-4" />
+              <div>
+                <CardTitle className="text-base">{op.title}</CardTitle>
+                <CardDescription className="text-sm">{op.description}</CardDescription>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
 
       {/* KPI Row — 6 cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 mb-6">

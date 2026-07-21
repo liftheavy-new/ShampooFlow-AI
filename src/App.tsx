@@ -4,6 +4,7 @@ import LoginPage from '@/pages/LoginPage';
 import { AppShell } from '@/components/AppShell';
 import { LoadingState } from '@/components/Loaders';
 import { Droplets } from 'lucide-react';
+import { NavigationContext } from '@/lib/navigation';
 
 import DashboardPage from '@/pages/DashboardPage';
 import DemandForecastPage from '@/pages/DemandForecastPage';
@@ -47,9 +48,11 @@ function Shell() {
   const Page = PAGES[active] ?? DashboardPage;
 
   return (
-    <AppShell active={active} onNavigate={setActive}>
-      <Page />
-    </AppShell>
+    <NavigationContext.Provider value={{ onNavigate: setActive }}>
+      <AppShell active={active} onNavigate={setActive}>
+        <Page />
+      </AppShell>
+    </NavigationContext.Provider>
   );
 }
 
